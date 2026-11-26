@@ -2,18 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bag,
   CheckCircle,
-  CoatHanger,
-  Dress,
-  Handbag,
   Heart,
   MagnifyingGlass,
   Minus,
   Plus,
-  ShirtFolded,
   ShoppingBag,
-  TShirt,
   Trash,
-  Watch,
   X,
 } from '@phosphor-icons/react';
 import { DICTS, getString } from './lib/i18n';
@@ -44,27 +38,10 @@ function save(key: string, value: unknown) {
   }
 }
 
-function productIcon(product: Product) {
-  const cls = 'h-16 w-16 text-[#181818]';
-  if (product.icon === 'coat') return <CoatHanger className={cls} weight="light" aria-hidden="true" />;
-  if (product.icon === 'dress') return <Dress className={cls} weight="light" aria-hidden="true" />;
-  if (product.icon === 'bag') return <Handbag className={cls} weight="light" aria-hidden="true" />;
-  if (product.icon === 'scarf') return <ShirtFolded className={cls} weight="light" aria-hidden="true" />;
-  if (product.icon === 'watch') return <Watch className={cls} weight="light" aria-hidden="true" />;
-  return <TShirt className={cls} weight="light" aria-hidden="true" />;
-}
-
 function ProductVisual({ product, label }: { product: Product; label: string }) {
   return (
-    <div
-      className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 rounded-2xl"
-      style={{ backgroundColor: product.panel }}
-      role="img"
-      aria-label={label}
-    >
-      {productIcon(product)}
-      <span className="title-1 font-semibold tracking-wide text-[#181818]">{product.monogram}</span>
-      <span className="caption-4 uppercase text-[#181818]/60">Vela</span>
+    <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl">
+      <img src={product.image} alt={label} loading="lazy" className="h-full w-full object-cover" />
     </div>
   );
 }
@@ -979,9 +956,7 @@ function CartLines({
         if (!product) return null;
         return (
           <li key={`${item.productId}-${item.size}-${item.color}`} className="flex gap-4 rounded-2xl border border-[#E3E3E3] p-4">
-            <div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: product.panel }} aria-hidden="true">
-              <span className="title-4 font-semibold">{product.monogram}</span>
-            </div>
+            <img src={product.image} alt="" loading="lazy" className="h-20 w-16 shrink-0 rounded-xl object-cover" />
             <div className="min-w-0 flex-1">
               <p className="title-4">{productName(product.id)}</p>
               <p className="caption-2 mt-1 text-[#181818]/60">
